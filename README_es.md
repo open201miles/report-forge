@@ -6,10 +6,10 @@
 
 Idioma: [English](README.md) | [Deutsch](README_de.md) | [Español](README_es.md)
 
-![Integración continua (CI)](https://github.com/ellmos-ai/report-forge/actions/workflows/tests.yml/badge.svg)
+![Integración continua (CI)](https://github.com/open201miles/report-forge/actions/workflows/tests.yml/badge.svg)
 ![Licencia](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
-![Pytest](https://img.shields.io/badge/pytest-58%20passed-brightgreen.svg)
+![Pytest](https://img.shields.io/badge/pytest-61%20tests-brightgreen.svg)
 ![Estilo del código](https://img.shields.io/badge/code%20style-ruff-000000.svg)
 ![Arquitectura](https://img.shields.io/badge/architecture-Domain--Neutral-green.svg)
 ![Privacidad](https://img.shields.io/badge/privacy-Local--First-orange.svg)
@@ -20,7 +20,7 @@ Idioma: [English](README.md) | [Deutsch](README_de.md) | [Español](README_es.md
 ![Ecosistema](https://img.shields.io/badge/umbrella-open--bricks-indigo.svg)
 
 > [!NOTE]
-> Este repositorio está optimizado para agentes de IA y flujos de trabajo automatizados. Las especificaciones legibles por máquinas, las invariantes en tiempo de ejecución y los planos de integración se encuentran en [`llms.txt`](llms.txt), [`SKILL.md`](SKILL.md) y [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
+> Este repositorio está optimizado para agentes de IA y flujos de trabajo automatizados. Las especificaciones legibles por máquinas, las invariantes en tiempo de ejecución y los planos de integración se encuentran en [`llms.txt`](llms.txt) y [`SKILL.md`](SKILL.md).
 
 Motor central independiente del dominio para canalizaciones de generación de informes vinculadas a esquemas y con posibilidad de anonimización: extrae documentos de origen → crea un prompt para un LLM sujeto a un esquema JSON → rellena una plantilla de Word (`.docx`) con respuestas estructuradas del LLM. Los modos de privacidad se pueden alternar entre `mode="anonymized"` (seudonimización con denegación segura ante fallos, según el art. 4, apdo. 5, del RGPD) y `mode="plain"`.
 
@@ -273,11 +273,11 @@ La arquitectura de `report-forge` garantiza las siguientes 8 invariantes en tiem
 
 | Repositorio | Función y enfoque | Punto de integración |
 |---|---|---|
-| [`anonymizer`](https://github.com/ellmos-ai/anonymizer) | Enmascaramiento de PII y motor criptográfico | Capa de protección de privacidad para `mode="anonymized"` |
+| [`anonymizer`](https://github.com/open201miles/anonymizer) | Enmascaramiento de PII y motor criptográfico | Capa de protección de privacidad para `mode="anonymized"` |
 | [`foerderplaner`](https://github.com/ellmos-ai/foerderplaner) | Capa de dominio educativo y de evaluación | Capa de dominio con esquemas ICF y plantillas de informes escolares |
-| [`worksheet-generator`](https://github.com/ellmos-ai/worksheet-generator) | Compilador de hojas de ejercicios | Genera hojas de ejercicios complementarias y materiales didácticos |
-| [`coma`](https://github.com/ellmos-ai/coma) | Harness de múltiples agentes sin interfaz | Orquesta canalizaciones autónomas de procesamiento de informes en segundo plano |
-| [`usmc`](https://github.com/ellmos-ai/usmc) | Controlador universal de máquinas de estado | Gobierna las transiciones de canalizaciones por lotes y la seguridad del ciclo de vida |
+| [`worksheet-generator`](https://github.com/open201miles/worksheet-generator) | Compilador de hojas de ejercicios | Genera hojas de ejercicios complementarias y materiales didácticos |
+| [`coma`](https://github.com/open201miles/coma) | Harness de múltiples agentes sin interfaz | Orquesta canalizaciones autónomas de procesamiento de informes en segundo plano |
+| [`usmc`](https://github.com/open201miles/usmc) | Controlador universal de máquinas de estado | Gobierna las transiciones de canalizaciones por lotes y la seguridad del ciclo de vida |
 | [`open-bricks`](https://github.com/open-bricks) | Ecosistema paraguas de herramientas de desarrollo | Gobernanza entre proyectos, estándares y empaquetado |
 
 ---
@@ -291,7 +291,7 @@ Ejecuta la suite completa de pytest:
 PYTHONIOENCODING=utf-8 python -m pytest tests/ -ra -q
 ```
 
-Las 58 pruebas verifican:
+Las 61 pruebas verifican:
 - Los flujos funcionales de tres fases (prepare/finish con modos plain y anonimizado)
 - La sustitución de marcadores en plantillas DOCX y la generación dinámica de tablas
 - Las puertas de validación de JSON Schema y el formato de errores
@@ -306,7 +306,7 @@ Las 58 pruebas verifican:
 `report-forge` aplica procesamiento local primero, cero salida de red inesperada y seudonimización con denegación segura ante fallos. Consulta [`SECURITY.md`](SECURITY.md) para conocer las políticas de seguridad y cómo informar sobre vulnerabilidades.
 
 - **SLA**: respuesta inicial en un plazo de 48 horas; actualización de estado y triaje en un plazo de 5 días laborables.
-- **Contacto**: `security@ellmos.ai` / `security@open-bricks.org`
+- **Notificación de vulnerabilidades**: Consulte la [política de seguridad](SECURITY.md#reporting-a-vulnerability) para enviar un informe privado o solicitar un canal confidencial.
 
 ---
 

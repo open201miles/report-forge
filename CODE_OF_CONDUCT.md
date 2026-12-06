@@ -37,7 +37,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ### Enforcement & Contact
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project team at `security@ellmos.ai` or `security@open-bricks.org`. All complaints will be reviewed and investigated promptly and fairly (initial acknowledgment within 48 hours).
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported confidentially to the maintainer at `lukas@um-bruch.org`. For behavior occurring directly on GitHub, you may also use [GitHub abuse and spam reporting](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) as a fallback. All complaints will be reviewed and investigated promptly and fairly (best-effort initial acknowledgment within 48 hours).
 
 ### Attribution
 
@@ -76,7 +76,7 @@ Die Projektbetreuer sind für die Klärung und Durchsetzung dieser Standards ver
 
 ### Meldung & Kontakt
 
-Vorfälle können vertraulich an `security@ellmos.ai` oder `security@open-bricks.org` gemeldet werden. Alle Hinweise werden zeitnah und fair geprüft (Eingangsbestätigung innerhalb von 48 Stunden).
+Vorfälle können vertraulich an die Projektleitung unter `lukas@um-bruch.org` gemeldet werden. Für Vorfälle direkt auf GitHub steht als Fallback die [GitHub-Missbrauchs- und Spammeldung](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) zur Verfügung. Alle Hinweise werden zeitnah und fair geprüft (Eingangsbestätigung innerhalb von 48 Stunden angestrebt).
 
 ### Quelle
 

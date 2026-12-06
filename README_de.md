@@ -4,10 +4,10 @@
 
 Language: [English](README.md) | [Deutsch](README_de.md) | [Español](README_es.md)
 
-![CI](https://github.com/ellmos-ai/report-forge/actions/workflows/tests.yml/badge.svg)
+![CI](https://github.com/open201miles/report-forge/actions/workflows/tests.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
-![Pytest](https://img.shields.io/badge/pytest-58%20passed-brightgreen.svg)
+![Pytest](https://img.shields.io/badge/pytest-61%20tests-brightgreen.svg)
 ![Code Style](https://img.shields.io/badge/code%20style-ruff-000000.svg)
 ![Architecture](https://img.shields.io/badge/architecture-Domain--Neutral-green.svg)
 ![Privacy](https://img.shields.io/badge/privacy-Local--First-orange.svg)
@@ -18,7 +18,7 @@ Language: [English](README.md) | [Deutsch](README_de.md) | [Español](README_es.
 ![Umbrella](https://img.shields.io/badge/umbrella-open--bricks-indigo.svg)
 
 > [!NOTE]
-> Dieses Repository ist für KI-Agenten und automatisierte Workflows optimiert. Maschinenlesbare Spezifikationen, Laufzeit-Invarianten und Integrations-Blueprints befinden sich in [`llms.txt`](llms.txt), [`SKILL.md`](SKILL.md) sowie [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
+> Dieses Repository ist für KI-Agenten und automatisierte Workflows optimiert. Maschinenlesbare Spezifikationen, Laufzeit-Invarianten und Integrations-Blueprints befinden sich in [`llms.txt`](llms.txt) und [`SKILL.md`](SKILL.md).
 
 Domänen-neutraler Kern für schema-gebundene, anonymisierbare Berichts-Pipelines: Quelldokumente extrahieren → LLM-Prompt gegen ein konfigurierbares JSON-Schema erzeugen → Word-Vorlage mit dem strukturierten LLM-Ergebnis befüllen. Datenschutzmodi schaltbar zwischen `mode="anonymized"` (DSGVO Art. 4(5) Fail-Closed Pseudonymisierung) und `mode="plain"`.
 
@@ -261,11 +261,11 @@ Die Architektur von `report-forge` garantiert die folgenden 8 Laufzeit-Invariant
 
 | Repository | Rolle & Schwerpunkt | Integrationspunkt |
 |---|---|---|
-| [`anonymizer`](https://github.com/ellmos-ai/anonymizer) | PII-Maskierung & Kryptographie-Engine | Datenschutzschicht für `mode="anonymized"` |
+| [`anonymizer`](https://github.com/open201miles/anonymizer) | PII-Maskierung & Kryptographie-Engine | Datenschutzschicht für `mode="anonymized"` |
 | [`foerderplaner`](https://github.com/ellmos-ai/foerderplaner) | Diagnostik- und Förderberichts-Overlay | Domänen-Overlay mit ICF-Schemas und Berichts-Layouts |
-| [`worksheet-generator`](https://github.com/ellmos-ai/worksheet-generator) | Arbeitsblatt- und Aufgabengenerator | Erzeugt begleitende Übungs- und Lehrmaterialien |
-| [`coma`](https://github.com/ellmos-ai/coma) | Headless Multi-Agenten-Harness | Orchestriert autonome Hintergrundläufe für Berichte |
-| [`usmc`](https://github.com/ellmos-ai/usmc) | Universelle Zustandsmaschinen-Steuerung | Steuert Batch-Übergänge und Lebenszyklus-Sicherheit |
+| [`worksheet-generator`](https://github.com/open201miles/worksheet-generator) | Arbeitsblatt- und Aufgabengenerator | Erzeugt begleitende Übungs- und Lehrmaterialien |
+| [`coma`](https://github.com/open201miles/coma) | Headless Multi-Agenten-Harness | Orchestriert autonome Hintergrundläufe für Berichte |
+| [`usmc`](https://github.com/open201miles/usmc) | Universelle Zustandsmaschinen-Steuerung | Steuert Batch-Übergänge und Lebenszyklus-Sicherheit |
 | [`open-bricks`](https://github.com/open-bricks) | Dachorganisation für Developer Tools | Governance, Qualitätsstandards und Paketierung |
 
 ---
@@ -278,7 +278,7 @@ Ausführen der pytest-Suite:
 PYTHONIOENCODING=utf-8 python -m pytest tests/ -ra -q
 ```
 
-Alle 58 Tests prüfen:
+Alle 61 Tests prüfen:
 - Funktionale 3-Phasen-Workflows (Plain & Anonymisiert prepare/finish)
 - Word-Vorlagen Platzhalterersetzung & dynamische Tabellengenerierung
 - JSON-Schema-Validierungs-Gates & Fehlerformatierung
@@ -292,7 +292,7 @@ Alle 58 Tests prüfen:
 `report-forge` erzwingt strikte Local-First-Verarbeitung, null unerwarteten Netzwerkabfluss und Fail-Closed-Pseudonymisierung. Richtlinien zur Schwachstellenmeldung und Reaktionsfristen finden sich in [SECURITY.md](SECURITY.md).
 
 - **SLA**: Erstreaktion innerhalb von 48 Stunden; Triage und Statusupdate innerhalb von 5 Werktagen.
-- **Kontakt**: `security@ellmos.ai` / `security@open-bricks.org`
+- **Schwachstellen melden**: Die [Sicherheitsrichtlinie](SECURITY.md#sicherheitslücke-melden) erklärt die private Meldung und die Kontaktanfrage.
 
 ---
 

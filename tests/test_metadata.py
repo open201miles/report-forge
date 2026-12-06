@@ -91,15 +91,15 @@ def test_pyproject_pep621_metadata():
 
     # URLs
     urls = project.get("urls", {})
-    assert urls.get("Homepage") == "https://github.com/ellmos-ai/report-forge"
-    assert urls.get("Repository") == "https://github.com/ellmos-ai/report-forge"
-    assert urls.get("Documentation") == "https://github.com/ellmos-ai/report-forge#readme"
-    assert urls.get("Issues") == "https://github.com/ellmos-ai/report-forge/issues"
-    assert urls.get("Changelog") == "https://github.com/ellmos-ai/report-forge/blob/main/CHANGELOG.md"
-    assert urls.get("Contributing") == "https://github.com/ellmos-ai/report-forge/blob/main/CONTRIBUTING.md"
-    assert urls.get("Code of Conduct") == "https://github.com/ellmos-ai/report-forge/blob/main/CODE_OF_CONDUCT.md"
-    assert urls.get("Security") == "https://github.com/ellmos-ai/report-forge/blob/main/SECURITY.md"
-    assert urls.get("Marketing Log") == "https://github.com/ellmos-ai/report-forge/blob/main/MARKETING-LOG.txt"
+    assert urls.get("Homepage") == "https://github.com/open201miles/report-forge"
+    assert urls.get("Repository") == "https://github.com/open201miles/report-forge"
+    assert urls.get("Documentation") == "https://github.com/open201miles/report-forge#readme"
+    assert urls.get("Issues") == "https://github.com/open201miles/report-forge/issues"
+    assert urls.get("Changelog") == "https://github.com/open201miles/report-forge/blob/main/CHANGELOG.md"
+    assert urls.get("Contributing") == "https://github.com/open201miles/report-forge/blob/main/CONTRIBUTING.md"
+    assert urls.get("Code of Conduct") == "https://github.com/open201miles/report-forge/blob/main/CODE_OF_CONDUCT.md"
+    assert urls.get("Security") == "https://github.com/open201miles/report-forge/blob/main/SECURITY.md"
+    assert "Marketing Log" not in urls
     assert urls.get("Parent Organization") == "https://github.com/ellmos-ai"
     assert urls.get("Umbrella Ecosystem") == "https://github.com/open-bricks"
 
@@ -154,8 +154,13 @@ def test_security_policy_present_and_sla():
     content = _read_text("SECURITY.md")
     assert "48 hours" in content or "48 Stunden" in content
     assert "5 business days" in content or "5 Werktagen" in content
-    assert "security@open-bricks.org" in content
-    assert "security@ellmos.ai" in content
+    fallback = "https://github.com/open201miles/report-forge/issues/new?title=Security%20contact%20request"
+    english, german = content.split("## Deutsche Sicherheitsrichtlinie", maxsplit=1)
+    assert fallback in english
+    assert fallback in german
+    assert "SECURITY.md#reporting-a-vulnerability" in _read_text("README.md")
+    assert "SECURITY.md#sicherheitslücke-melden" in _read_text("README_de.md")
+    assert "SECURITY.md#reporting-a-vulnerability" in _read_text("README_es.md")
 
 
 def test_readme_bilingual_parity():
@@ -191,30 +196,11 @@ def test_schema_and_template_contracts():
     assert errors == []
 
 
-def test_marketing_log_presence_and_structure():
-    """Verify MARKETING-LOG.txt is present with personas, keywords, directories, and blueprints."""
-    content = _read_text("MARKETING-LOG.txt")
-    assert "MARKETING-LOG" in content
-    assert "ellmos-ai/report-forge" in content
-    assert "1.1.6" in content
-
-    # Personas
-    assert "Persona 1:" in content
-    assert "Enterprise Data Protection Officers" in content
-    assert "Persona 2:" in content
-    assert "Persona 3:" in content
-    assert "Persona 4:" in content
-
-    # Keywords & Directories
-    assert "Discoverability Keywords" in content
-    assert "Awesome-Python" in content
-    assert "Awesome-Privacy" in content
-    assert "PyPI" in content
-
-    # Blueprints
-    assert "Blueprint A:" in content
-    assert "Blueprint B:" in content
-    assert "Blueprint C:" in content
+def test_internal_marketing_log_is_not_advertised():
+    """The marketing log is a local working document."""
+    assert "/MARKETING-LOG.txt" in _read_text(".gitignore").splitlines()
+    for name in ("README.md", "README_de.md", "README_es.md", "llms.txt"):
+        assert "MARKETING-LOG.txt" not in _read_text(name)
 
 
 def test_sequence_diagram_and_mermaid_hygiene():
@@ -283,7 +269,7 @@ def test_readme_badges_parity():
     es_content = _read_text("README_es.md")
 
     required_badges = [
-        "pytest-58%20passed",
+        "pytest-61%20tests",
         "code%20style-ruff",
         "architecture-Domain--Neutral",
         "privacy-Local--First",
@@ -313,7 +299,22 @@ def test_pytest_addopts_no_relative_basetemp():
     addopts = pytest_opts.get("addopts", "")
     assert "--basetemp" not in addopts
     assert pytest_opts.get("xfail_strict") is True
-    assert ".pytest_temp" in pytest_opts.get("norecursedirs", [])
+    norecursedirs = pytest_opts.get("norecursedirs", [])
+    for expected in (
+        "*.egg",
+        ".*",
+        "_darcs",
+        "build",
+        "CVS",
+        "dist",
+        "node_modules",
+        "venv",
+        "{arch}",
+        ".pytest_temp",
+        ".git",
+        "*.egg-info",
+    ):
+        assert expected in norecursedirs, f"Missing norecursedirs entry: {expected}"
 
     gitignore_lines = {
         line.strip()
@@ -328,7 +329,10 @@ def test_community_health_and_llm_pointer_files():
     coc = _read_text("CODE_OF_CONDUCT.md")
     assert "Contributor Covenant" in coc
     assert "Verhaltenskodex" in coc
-    assert "security@ellmos.ai" in coc
+    assert "lukas@um-bruch.org" in coc
+    assert "reporting-abuse-or-spam" in coc
+    for dead in ("security@ellmos.ai", "security@open-bricks.org"):
+        assert dead not in coc, f"undeliverable contact {dead} in CODE_OF_CONDUCT.md"
 
     contrib = _read_text("CONTRIBUTING.md")
     assert "Development Setup" in contrib
@@ -341,7 +345,9 @@ def test_community_health_and_llm_pointer_files():
     assert 'package-ecosystem: "pip"' in dependabot
     assert 'package-ecosystem: "github-actions"' in dependabot
 
-    assert (REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "config.yml").is_file()
+    config_yml = _read_text(".github/ISSUE_TEMPLATE/config.yml")
+    assert "https://github.com/open201miles/report-forge/blob/main/SECURITY.md" in config_yml
+    assert "ellmos-ai/report-forge" not in config_yml
     assert (REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "bug_report.md").is_file()
     assert (REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / "feature_request.md").is_file()
 
@@ -354,7 +360,7 @@ def test_internal_agent_files_not_tracked_and_portable_tools():
 
     if (REPO_ROOT / ".git").exists():
         result = subprocess.run(
-            ["git", "ls-files", "BEFUNDE.md", "TODO.md"],
+            ["git", "ls-files", "BEFUNDE.md", "MARKETING-LOG.txt"],
             cwd=REPO_ROOT,
             capture_output=True,
             text=True,
@@ -364,10 +370,10 @@ def test_internal_agent_files_not_tracked_and_portable_tools():
 
 
 def test_llms_txt_recency_and_test_count():
-    """Verify llms.txt reflects current verified test count and governance docs."""
+    """Verify llms.txt reflects current metadata and governance docs."""
     llms = _read_text("llms.txt")
     assert "Last Checked**: 2026-11-18" in llms
-    assert "58/58 Pytest tests" in llms
+    assert "61 Pytest tests" in llms
     assert "llm.txt" in llms
     assert "CONTRIBUTING.md" in llms
     assert "CODE_OF_CONDUCT.md" in llms
