@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 2026-11-23
+
+- Security reporting channel fix: removed retired unmonitored `@ellmos.ai`, `@open-bricks.org`, and `@lukasgeiger.com` email addresses from `SECURITY.md`, `README.md`, `README_de.md`, and `README_es.md`. Security reports now point to `SECURITY.md` (GitHub private vulnerability reporting with a detail-free `Security contact request` fallback when PVR is disabled), and response times are described as best-effort targets. `tests/test_metadata.py` guards against the retired addresses. Version remains unchanged.
+
 ## Unreleased — 2026-11-03
 
 - Prevent repeated and concurrent publication from overwriting existing reports. Stage a complete private copy, then publish under a free name using Windows no-replace rename or a hardlink on other systems; fail explicitly on unsupported operations. Windows publication does not require hardlinks.
