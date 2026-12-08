@@ -2,7 +2,7 @@
 
 ## Unreleased — 2026-11-23
 
-- Security reporting channel fix: `SECURITY.md`, `README.md`, `README_de.md` and `README_es.md` advertised `security@ellmos.ai`, `security@open-bricks.org`, `lukas@open-bricks.org` and `support@lukasgeiger.com`; these addresses are not deliverable. The supported channel is now GitHub private vulnerability reporting, and the response times are described as best-effort targets. `tests/test_metadata.py` now requires the advisory link and forbids the dead addresses. Version remains unchanged.
+- Security reporting channel fix: removed retired unmonitored `@ellmos.ai`, `@open-bricks.org`, and `@lukasgeiger.com` email addresses from `SECURITY.md`, `README.md`, `README_de.md`, and `README_es.md`. Security reports now point to `SECURITY.md` (GitHub private vulnerability reporting with a detail-free `Security contact request` fallback when PVR is disabled), and response times are described as best-effort targets. `tests/test_metadata.py` guards against the retired addresses. Version remains unchanged.
 
 ## Unreleased — 2026-11-03
 

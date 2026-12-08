@@ -88,13 +88,13 @@ def test_pyproject_pep621_metadata():
 
     # URLs
     urls = project.get("urls", {})
-    assert urls.get("Homepage") == "https://github.com/ellmos-ai/report-forge"
-    assert urls.get("Repository") == "https://github.com/ellmos-ai/report-forge"
-    assert urls.get("Documentation") == "https://github.com/ellmos-ai/report-forge#readme"
-    assert urls.get("Issues") == "https://github.com/ellmos-ai/report-forge/issues"
-    assert urls.get("Changelog") == "https://github.com/ellmos-ai/report-forge/blob/main/CHANGELOG.md"
-    assert urls.get("Security") == "https://github.com/ellmos-ai/report-forge/blob/main/SECURITY.md"
-    assert urls.get("Marketing Log") == "https://github.com/ellmos-ai/report-forge/blob/main/MARKETING-LOG.txt"
+    assert urls.get("Homepage") == "https://github.com/open201miles/report-forge"
+    assert urls.get("Repository") == "https://github.com/open201miles/report-forge"
+    assert urls.get("Documentation") == "https://github.com/open201miles/report-forge#readme"
+    assert urls.get("Issues") == "https://github.com/open201miles/report-forge/issues"
+    assert urls.get("Changelog") == "https://github.com/open201miles/report-forge/blob/main/CHANGELOG.md"
+    assert urls.get("Security") == "https://github.com/open201miles/report-forge/blob/main/SECURITY.md"
+    assert "Marketing Log" not in urls
     assert urls.get("Parent Organization") == "https://github.com/ellmos-ai"
     assert urls.get("Umbrella Ecosystem") == "https://github.com/open-bricks"
 
@@ -147,16 +147,21 @@ def test_security_policy_present_and_sla():
     content = _read_text("SECURITY.md")
     assert "48 hours" in content or "48 Stunden" in content
     assert "5 business days" in content or "5 Werktagen" in content
-    assert "security/advisories/new" in content
+    fallback = "https://github.com/open201miles/report-forge/issues/new?title=Security%20contact%20request"
+    english, german = content.split("## Deutsche Sicherheitsrichtlinie", maxsplit=1)
+    assert fallback in english
+    assert fallback in german
+    assert "SECURITY.md#reporting-a-vulnerability" in _read_text("README.md")
+    assert "SECURITY.md#sicherheitslücke-melden" in _read_text("README_de.md")
+    assert "SECURITY.md#reporting-a-vulnerability" in _read_text("README_es.md")
 
 
 def test_no_undeliverable_security_contacts_20261123():
-    """Security reports must go through a channel that exists.
+    """Security reports must go through a reachable channel.
 
     `ellmos.ai` and `open-bricks.org` do not resolve and `lukasgeiger.com` has no
     mail exchanger (see ellmos-ai/ellmos-homebase-mcp#21), so reports sent to
-    those addresses were lost. The supported channel is GitHub private
-    vulnerability reporting.
+    those addresses were lost.
     """
     # Assembled at runtime so the retired addresses do not appear verbatim
     # in the tracked sources (privacy gate).
@@ -206,30 +211,11 @@ def test_schema_and_template_contracts():
     assert errors == []
 
 
-def test_marketing_log_presence_and_structure():
-    """Verify MARKETING-LOG.txt is present with personas, keywords, directories, and blueprints."""
-    content = _read_text("MARKETING-LOG.txt")
-    assert "MARKETING-LOG" in content
-    assert "ellmos-ai/report-forge" in content
-    assert "1.1.6" in content
-
-    # Personas
-    assert "Persona 1:" in content
-    assert "Enterprise Data Protection Officers" in content
-    assert "Persona 2:" in content
-    assert "Persona 3:" in content
-    assert "Persona 4:" in content
-
-    # Keywords & Directories
-    assert "Discoverability Keywords" in content
-    assert "Awesome-Python" in content
-    assert "Awesome-Privacy" in content
-    assert "PyPI" in content
-
-    # Blueprints
-    assert "Blueprint A:" in content
-    assert "Blueprint B:" in content
-    assert "Blueprint C:" in content
+def test_internal_marketing_log_is_not_advertised():
+    """The marketing log is a local working document."""
+    assert "/MARKETING-LOG.txt" in _read_text(".gitignore").splitlines()
+    for name in ("README.md", "README_de.md", "README_es.md", "llms.txt"):
+        assert "MARKETING-LOG.txt" not in _read_text(name)
 
 
 def test_sequence_diagram_and_mermaid_hygiene():
@@ -297,7 +283,7 @@ def test_readme_badges_parity():
     de_content = _read_text("README_de.md")
 
     required_badges = [
-        "pytest-55%20passed",
+        "pytest-58%20passed",
         "code%20style-ruff",
         "architecture-Domain--Neutral",
         "privacy-Local--First",

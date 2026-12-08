@@ -4,10 +4,10 @@
 
 Language: [English](README.md) | [Deutsch](README_de.md) | [Español](README_es.md)
 
-![CI](https://github.com/ellmos-ai/report-forge/actions/workflows/tests.yml/badge.svg)
+![CI](https://github.com/open201miles/report-forge/actions/workflows/tests.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
-![Pytest](https://img.shields.io/badge/pytest-55%20passed-brightgreen.svg)
+![Pytest](https://img.shields.io/badge/pytest-58%20passed-brightgreen.svg)
 ![Code Style](https://img.shields.io/badge/code%20style-ruff-000000.svg)
 ![Architecture](https://img.shields.io/badge/architecture-Domain--Neutral-green.svg)
 ![Privacy](https://img.shields.io/badge/privacy-Local--First-orange.svg)
@@ -18,7 +18,7 @@ Language: [English](README.md) | [Deutsch](README_de.md) | [Español](README_es.
 ![Umbrella](https://img.shields.io/badge/umbrella-open--bricks-indigo.svg)
 
 > [!NOTE]
-> This repository is optimized for AI agents and automated workflows. Machine-readable specifications, runtime invariants, and integration blueprints can be found in [`llms.txt`](llms.txt), [`SKILL.md`](SKILL.md), and [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
+> This repository is optimized for AI agents and automated workflows. Machine-readable specifications, runtime invariants, and integration blueprints can be found in [`llms.txt`](llms.txt) and [`SKILL.md`](SKILL.md).
 
 Domain-neutral core engine for schema-bound, anonymizable report generation pipelines: extract source documents → build LLM prompt bound to a JSON schema → populate Word (`.docx`) template with structured LLM responses. Privacy modes switchable between `mode="anonymized"` (GDPR Art. 4(5) fail-closed pseudonymization) and `mode="plain"`.
 
@@ -261,11 +261,11 @@ The `report-forge` architecture guarantees the following 8 runtime invariants:
 
 | Repository | Role & Focus | Integration Point |
 |---|---|---|
-| [`anonymizer`](https://github.com/ellmos-ai/anonymizer) | PII Masking & Cryptographic Engine | Privacy protection layer for `mode="anonymized"` |
+| [`anonymizer`](https://github.com/open201miles/anonymizer) | PII Masking & Cryptographic Engine | Privacy protection layer for `mode="anonymized"` |
 | [`foerderplaner`](https://github.com/ellmos-ai/foerderplaner) | Educational & Assessment Domain Overlay | Domain overlay implementing ICF schemas and school report templates |
-| [`worksheet-generator`](https://github.com/ellmos-ai/worksheet-generator) | Educational Task Sheet Compiler | Generates complementary exercise sheets and instructional handouts |
-| [`coma`](https://github.com/ellmos-ai/coma) | Headless Multi-Agent Harness | Orchestrates autonomous background report processing pipelines |
-| [`usmc`](https://github.com/ellmos-ai/usmc) | Universal State Machine Controller | Governs batch pipeline transitions and lifecycle safety |
+| [`worksheet-generator`](https://github.com/open201miles/worksheet-generator) | Educational Task Sheet Compiler | Generates complementary exercise sheets and instructional handouts |
+| [`coma`](https://github.com/open201miles/coma) | Headless Multi-Agent Harness | Orchestrates autonomous background report processing pipelines |
+| [`usmc`](https://github.com/open201miles/usmc) | Universal State Machine Controller | Governs batch pipeline transitions and lifecycle safety |
 | [`open-bricks`](https://github.com/open-bricks) | Umbrella Developer Tool Ecosystem | Cross-project governance, standards, and packaging |
 
 ---
@@ -278,7 +278,7 @@ Run the comprehensive pytest suite:
 PYTHONIOENCODING=utf-8 python -m pytest tests/ -ra -q
 ```
 
-All 55 tests verify:
+All 58 tests verify:
 - Functional 3-phase workflows (plain & anonymized prepare/finish)
 - DOCX template placeholder substitution & dynamic table generation
 - JSON schema validation gates & error formatting
@@ -292,7 +292,7 @@ All 55 tests verify:
 `report-forge` enforces strict local-first processing, zero unexpected network egress, and fail-closed pseudonymization. For vulnerability disclosures and security policies, see [SECURITY.md](SECURITY.md).
 
 - **Response targets (best effort)**: Initial response within 48 hours; status update and triage within 5 business days.
-- **Contact**: [GitHub private vulnerability reporting](https://github.com/ellmos-ai/report-forge/security/advisories/new) (no monitored mailbox)
+- **Vulnerability reporting**: Follow the private reporting and contact-request instructions in [SECURITY.md](SECURITY.md#reporting-a-vulnerability).
 
 ---
 
