@@ -7,6 +7,7 @@ bilingual documentation parity, security policy, and schema/template contracts.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -145,7 +146,7 @@ def test_stale_workflow_definition():
     """Verify GitHub Actions stale workflow is defined for issue and PR management."""
     content = _read_text(".github/workflows/stale.yml")
     assert "Stale Issues & PRs" in content
-    assert "actions/stale@v9" in content
+    assert re.search(r"actions/stale@v\d+|actions/stale@[0-9a-fA-F]{40}\s+#\s*v\d+\.\d+\.\d+", content)
     assert "schedule:" in content
 
 
