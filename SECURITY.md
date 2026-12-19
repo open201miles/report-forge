@@ -37,7 +37,7 @@ If you discover a security vulnerability or privacy leak in `report-forge`, plea
 1. If the [Security Advisories page](https://github.com/open201miles/report-forge/security/advisories) offers private vulnerability reporting, submit the report through that private form.
 2. If the private form is unavailable, open a [public contact request](https://github.com/open201miles/report-forge/issues/new?title=Security%20contact%20request). Ask only for a confidential reporting channel. Keep vulnerability details, logs, documents and personal data out of the issue. Wait for a private contact before sending the report itself.
 
-**Service Level Agreement (SLA):**
+**Response targets (best effort, single maintainer, not a contractual SLA):**
 - **Acknowledgment:** Within 48 hours.
 - **Triage & Status Assessment:** Within 5 business days.
 - **Remediation & Release Coordination:** As rapidly as verified automated tests permit.
@@ -74,7 +74,7 @@ Wenn Sie eine Sicherheitslücke oder einen Datenschutzmangel in `report-forge` e
 1. Falls die [Advisories-Seite](https://github.com/open201miles/report-forge/security/advisories) ein Formular für private Schwachstellenmeldungen anbietet, reichen Sie die Meldung dort ein.
 2. Wenn das private Formular fehlt, öffnen Sie eine [öffentliche Kontaktanfrage](https://github.com/open201miles/report-forge/issues/new?title=Security%20contact%20request). Bitten Sie darin ausschließlich um einen vertraulichen Meldeweg. Halten Sie Details zur Schwachstelle, Protokolle, Dokumente und personenbezogene Daten aus dem Issue heraus. Warten Sie auf einen privaten Kontakt, bevor Sie die eigentliche Meldung übermitteln.
 
-**Verbindliche Reaktionsfristen (SLA):**
+**Reaktionsziele (nach bestem Bemühen, ein einzelner Maintainer, keine vertragliche Zusage):**
 - **Eingangsbestätigung:** Innerhalb von 48 Stunden.
 - **Ersteinschätzung (Triage):** Innerhalb von 5 Werktagen.
 - **Behebung:** Schnellstmöglich nach bestandener Verifikation in der Testsuite.

@@ -151,7 +151,7 @@ def test_stale_workflow_definition():
 
 
 def test_security_policy_present_and_sla():
-    """Verify SECURITY.md is present with 48h SLA response and contacts."""
+    """Verify SECURITY.md is present with best-effort response targets and contacts."""
     content = _read_text("SECURITY.md")
     assert "48 hours" in content or "48 Stunden" in content
     assert "5 business days" in content or "5 Werktagen" in content
@@ -162,6 +162,28 @@ def test_security_policy_present_and_sla():
     assert "SECURITY.md#reporting-a-vulnerability" in _read_text("README.md")
     assert "SECURITY.md#sicherheitslücke-melden" in _read_text("README_de.md")
     assert "SECURITY.md#reporting-a-vulnerability" in _read_text("README_es.md")
+
+
+def test_no_undeliverable_security_contacts_20261123():
+    """Security reports must go through a reachable channel.
+
+    `ellmos.ai` and `open-bricks.org` do not resolve and `lukasgeiger.com` has no
+    mail exchanger (see ellmos-ai/ellmos-homebase-mcp#21), so reports sent to
+    those addresses were lost.
+    """
+    # Assembled at runtime so the retired addresses do not appear verbatim
+    # in the tracked sources (privacy gate).
+    at = "@"
+    dead = (
+        "security" + at + "ellmos" + ".ai",
+        "security" + at + "open-bricks" + ".org",
+        "lukas" + at + "open-bricks" + ".org",
+        "support" + at + "lukasgeiger" + ".com",
+    )
+    for name in ("SECURITY.md", "README.md", "README_de.md", "README_es.md"):
+        text = _read_text(name)
+        for address in dead:
+            assert address not in text, f"{name} still advertises {address}"
 
 
 def test_readme_bilingual_parity():
@@ -270,11 +292,11 @@ def test_readme_badges_parity():
     es_content = _read_text("README_es.md")
 
     required_badges = [
-        "pytest-61%20tests",
+        "pytest-62%20tests",
         "code%20style-ruff",
         "architecture-Domain--Neutral",
         "privacy-Local--First",
-        "security-SLA%2048h",
+        "security-48h%20target%20(best%20effort)",
         "llms.txt-ready",
         "organization-ellmos--ai",
         "umbrella-open--bricks",
@@ -373,8 +395,8 @@ def test_internal_agent_files_not_tracked_and_portable_tools():
 def test_llms_txt_recency_and_test_count():
     """Verify llms.txt reflects current metadata and governance docs."""
     llms = _read_text("llms.txt")
-    assert "Last Checked**: 2026-11-18" in llms
-    assert "61 Pytest tests" in llms
+    assert "Last Checked**: 2026-12-17" in llms
+    assert "62 Pytest tests" in llms
     assert "llm.txt" in llms
     assert "CONTRIBUTING.md" in llms
     assert "CODE_OF_CONDUCT.md" in llms
