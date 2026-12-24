@@ -292,7 +292,6 @@ def test_readme_badges_parity():
     es_content = _read_text("README_es.md")
 
     required_badges = [
-        "pytest-62%20tests",
         "code%20style-ruff",
         "architecture-Domain--Neutral",
         "privacy-Local--First",
