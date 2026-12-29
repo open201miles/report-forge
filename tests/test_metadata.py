@@ -292,7 +292,6 @@ def test_readme_badges_parity():
     es_content = _read_text("README_es.md")
 
     required_badges = [
-        "pytest-62%20tests",
         "code%20style-ruff",
         "architecture-Domain--Neutral",
         "privacy-Local--First",
@@ -352,7 +351,7 @@ def test_community_health_and_llm_pointer_files():
     coc = _read_text("CODE_OF_CONDUCT.md")
     assert "Contributor Covenant" in coc
     assert "Verhaltenskodex" in coc
-    assert "lukas@um-bruch.org" in coc
+    assert "kontakt@lukas-geiger-ai.de" in coc
     assert "reporting-abuse-or-spam" in coc
     for dead in ("security@ellmos.ai", "security@open-bricks.org"):
         assert dead not in coc, f"undeliverable contact {dead} in CODE_OF_CONDUCT.md"

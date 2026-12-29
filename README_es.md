@@ -9,7 +9,6 @@ Idioma: [English](README.md) | [Deutsch](README_de.md) | [Español](README_es.md
 ![Integración continua (CI)](https://github.com/open201miles/report-forge/actions/workflows/tests.yml/badge.svg)
 ![Licencia](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
-![Pytest](https://img.shields.io/badge/pytest-62%20tests-brightgreen.svg)
 ![Estilo del código](https://img.shields.io/badge/code%20style-ruff-000000.svg)
 ![Arquitectura](https://img.shields.io/badge/architecture-Domain--Neutral-green.svg)
 ![Privacidad](https://img.shields.io/badge/privacy-Local--First-orange.svg)
