@@ -8,6 +8,11 @@ Alle relevanten Änderungen an `report-forge` werden in dieser Datei dokumentier
 
 ## [Unreleased]
 
+### Added (2026-12-30): report provider host
+- New subpackage `report_forge.host`: the `ellmos.report-provider.v1` contract, a validating facade, execution of `report.render-plan.v1`, the operator confirmation and Word template ports, and `create_report_provider_host`. Providers are found through the entry points `ellmos.report_providers` and `ellmos.report_host_dependencies`.
+- Document reader, anonymizer and model ports are not part of this step. The host names them in `missing_ports` and leaves them out.
+- `examples/example_report_provider.py` with invented data; the end-to-end test writes a Word file without a model or network.
+
 ### Hinzugefügt (2026-11-18 — Pfad-A Hygiene & CI-Härtung)
 - **CI-Matrix & Dependabot**: Python `3.13` und `workflow_dispatch` in `.github/workflows/tests.yml` sowie `.github/dependabot.yml` (pip & github-actions) ergänzt.
 - **Community- & LLM-Governance**: Zweisprachige `CODE_OF_CONDUCT.md` und `CONTRIBUTING.md`, `llm.txt`-Kompatibilitätszeiger sowie `.github/ISSUE_TEMPLATE/` (`bug_report.md`, `feature_request.md`, `config.yml`) hinzugefügt.
